@@ -1,0 +1,54 @@
+{
+  "name": "suzaris",
+  "productName": "SUZARIS",
+  "version": "1.0.0",
+  "description": "SUZARIS. Your Computer. Your Voice.",
+  "author": "SUZARIS",
+  "license": "MIT",
+  "private": true,
+  "main": "desktop/main.js",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "node scripts/dev.mjs",
+    "start": "npm run build:ui && electron .",
+    "check": "node scripts/python.mjs backend/main.py --check",
+    "test": "node scripts/python.mjs -m pytest && npm --prefix frontend test",
+    "test:voice": "node scripts/python.mjs -m pytest -m voice",
+    "build:ui": "npm --prefix frontend run build",
+    "build:backend": "node scripts/python.mjs -m PyInstaller --noconfirm --clean --distpath build/backend --workpath build/work backend/suzaris.spec",
+    "dist": "npm run build:ui && npm run build:backend && electron-builder --win"
+  },
+  "build": {
+    "appId": "com.suzaris.desktop",
+    "publish": null,
+    "productName": "SUZARIS",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "desktop/**",
+      "frontend/dist/**",
+      "assets/icon.png",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build/backend/suzaris-backend",
+        "to": "backend"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "SUZARIS-Setup-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0"
+  }
+}
